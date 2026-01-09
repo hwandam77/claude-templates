@@ -18,6 +18,7 @@ Claude Code를 활용한 Clean Architecture 기반 개발을 위한 템플릿 �
 | | [decision-adr.md](./documentation/decision-adr.md) | ADR 기본 템플릿 |
 | | [decision-adr-v2.md](./documentation/decision-adr-v2.md) | MADR 4.0.0, Confidence Level |
 | **Project Setup** | [checklist.md](./project-setup/checklist.md) | 프로젝트 초기화 체크리스트 |
+| | [settings-template.json](./project-setup/settings-template.json) | Claude Code 설정 템플릿 |
 
 ## 디렉토리 구조
 
@@ -38,7 +39,8 @@ claude-templates/
 │   ├── decision-adr.md            # ADR 기본
 │   └── decision-adr-v2.md         # ADR v2 (MADR)
 └── project-setup/
-    └── checklist.md               # 초기화 체크리스트
+    ├── checklist.md               # 초기화 체크리스트
+    └── settings-template.json     # Claude Code 설정 템플릿
 ```
 
 ## 사용 방법
@@ -79,7 +81,7 @@ curl -X POST 'http://your-kb-server:8711/api/documents' \
 
 | 상황 | 사용 템플릿 |
 |------|------------|
-| 프로젝트 시작 | `checklist.md` → `phase-management.md` |
+| 프로젝트 시작 | `checklist.md` → `settings-template.json` → `phase-management.md` |
 | 기능 개발 | `implementation.md` |
 | 중요 결정 | `decision-adr-v2.md` |
 | 테스트 작성 | `testing.md` |

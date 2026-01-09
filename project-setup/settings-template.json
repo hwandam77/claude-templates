@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/schemas/settings.schema.json",
+
+  "_comment": "Claude Code 프로젝트 설정 템플릿 - 필요에 따라 수정하여 사용",
+
+  "permissions": {
+    "_comment_allow": "자동 허용할 도구 목록",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit",
+      "MultiEdit",
+      "Write",
+      "NotebookEdit",
+      "WebFetch",
+      "WebSearch",
+      "TodoWrite",
+      "Task",
+      "Skill",
+      "mcp__*"
+    ],
+    "_comment_deny": "차단할 위험한 명령어 패턴",
+    "deny": [
+      "Bash(rm -rf /)*",
+      "Bash(sudo rm)*",
+      "Bash(chmod 777)*",
+      "Bash(*--force)*"
+    ]
+  },
+
+  "hooks": {
+    "_comment": "파일 저장 후 자동 포맷팅 훅",
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [[ \"$TOOL_OUTPUT_FILE\" == *.py ]]; then ruff format --quiet \"$TOOL_OUTPUT_FILE\" 2>/dev/null || true; fi"
+          },
+          {
+            "type": "command",
+            "command": "if [[ \"$TOOL_OUTPUT_FILE\" == *.ts ]] || [[ \"$TOOL_OUTPUT_FILE\" == *.tsx ]] || [[ \"$TOOL_OUTPUT_FILE\" == *.js ]] || [[ \"$TOOL_OUTPUT_FILE\" == *.jsx ]]; then npx prettier --write \"$TOOL_OUTPUT_FILE\" 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ]
+  },
+
+  "env": {
+    "_comment": "환경 변수 설정 (한국어 로케일)",
+    "LANG": "ko_KR.UTF-8",
+    "LC_ALL": "ko_KR.UTF-8"
+  },
+
+  "includeCoAuthoredBy": true,
+
+  "contextManagement": {
+    "_comment": "컨텍스트 관리 설정 (토큰 기준)",
+    "summarizationTriggerTokens": 100000,
+    "targetWorkingContextTokens": 80000
+  }
+}
