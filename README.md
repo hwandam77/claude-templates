@@ -19,6 +19,7 @@ Claude Code를 활용한 Clean Architecture 기반 개발을 위한 템플릿 �
 | | [decision-adr-v2.md](./documentation/decision-adr-v2.md) | MADR 4.0.0, Confidence Level |
 | **Project Setup** | [checklist.md](./project-setup/checklist.md) | 프로젝트 초기화 체크리스트 |
 | | [settings-template.json](./project-setup/settings-template.json) | Claude Code 설정 템플릿 |
+| **Hooks** | [auto-format.sh](./hooks/auto-format.sh) | 자동 포맷팅 훅 (Python, JS/TS, Go, Rust) |
 
 ## 디렉토리 구조
 
@@ -38,9 +39,11 @@ claude-templates/
 │   ├── troubleshooting.md         # 문제 해결
 │   ├── decision-adr.md            # ADR 기본
 │   └── decision-adr-v2.md         # ADR v2 (MADR)
-└── project-setup/
-    ├── checklist.md               # 초기화 체크리스트
-    └── settings-template.json     # Claude Code 설정 템플릿
+├── project-setup/
+│   ├── checklist.md               # 초기화 체크리스트
+│   └── settings-template.json     # Claude Code 설정 템플릿
+└── hooks/
+    └── auto-format.sh             # 자동 포맷팅 훅
 ```
 
 ## 사용 방법
@@ -55,7 +58,38 @@ cp -r claude-templates/ your-project/.claude/templates/
 cp claude-templates/clean-architecture/testing.md your-project/docs/
 ```
 
-### 2. Claude Code에서 참조
+### 2. Hooks 설치
+
+```bash
+# hooks 디렉토리 생성
+mkdir -p ~/.claude/hooks
+
+# 자동 포맷팅 훅 복사 및 실행 권한 부여
+cp claude-templates/hooks/auto-format.sh ~/.claude/hooks/
+chmod +x ~/.claude/hooks/auto-format.sh
+```
+
+**settings.json에 추가**:
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/auto-format.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### 3. Claude Code에서 참조
 
 ```markdown
 # CLAUDE.md에 추가
@@ -64,7 +98,7 @@ cp claude-templates/clean-architecture/testing.md your-project/docs/
 - 보안 체크리스트: `.claude/templates/clean-architecture/security-checklist.md`
 ```
 
-### 3. KB에 업로드 (선택)
+### 4. KB에 업로드 (선택)
 
 ```bash
 # Knowledge Base에 업로드하여 검색 가능하게
